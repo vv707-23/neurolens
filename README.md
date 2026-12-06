@@ -1,6 +1,5 @@
 ---
 title: Neurolens
-emoji: 🧠
 colorFrom: gray
 colorTo: gray
 sdk: docker
@@ -19,7 +18,7 @@ intensity legend, and a model-specification table.
 ## Run locally
 ```bash
 pip install -r requirements.txt
-python server.py            # http://localhost:7860
+python server.py           
 ```
 
 ## Class order (check this!)
