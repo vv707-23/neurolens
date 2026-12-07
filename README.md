@@ -15,23 +15,23 @@ A browser-based classifier for brain MRI slices. It assigns each image to one of
 
 ## Classes
 
-| Index | Label            | Description                     |
-|-------|------------------|---------------------------------|
-| 0     | Glioma           | Tumour arising from glial cells |
-| 1     | Meningioma       | Tumour arising from the meninges|
-| 2     | No tumour        | No tumour pattern identified    |
-| 3     | Pituitary tumour | Tumour in the pituitary region  |
+| Index | Label | Description |
+|-------|-------|-------------|
+| 0 | Glioma | Tumour arising from glial cells |
+| 1 | Meningioma | Tumour arising from the meninges |
+| 2 | No tumour | No tumour pattern identified |
+| 3 | Pituitary tumour | Tumour in the pituitary region |
 
 The class order must match the order used during training. It is defined in `docs/app.js`.
 
 ## Model
 
-
-|----------------|----------------|
-| Backbone       | EfficientNetB0 |
-| Head           | Global average pooling, dropout (0.3), dense layer with softmax (4 outputs) |
-| Input          | 224 × 224 RGB |
-| Loss           | Sparse focal loss (γ = 2.0) |
+| | |
+|---|---|
+| Backbone | EfficientNetB0 |
+| Head | Global average pooling, dropout (0.3), dense layer with softmax (4 outputs) |
+| Input | 224 × 224 RGB |
+| Loss | Sparse focal loss (γ = 2.0) |
 | Explainability | Grad-CAM on the final convolutional feature map (7 × 7 × 1280) |
 
 ## Repository structure
@@ -93,7 +93,3 @@ When the page loads, it runs a fixed test image through the model and compares t
 ## Privacy
 
 Images are processed locally in the browser. Do not upload images that contain personal identifiers.
-
-## License
-
-Add a license before sharing the project publicly.
