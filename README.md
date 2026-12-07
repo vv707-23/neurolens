@@ -88,7 +88,7 @@ When the page loads, it runs a fixed test image through the model and compares t
 - Predictions are probabilistic and can be wrong. Confidence reflects the model's output for this image, not clinical certainty.
 - Grad-CAM indicates regions that influenced the prediction. It does not segment or localise disease.
 - Performance is not established for other scanners, acquisition protocols, or patient populations.
-- Inputs should be brain MRI slices. The model will still return one of the four classes for other images.
+- Inputs should be brain MRI slices. The model will still return one of the four classes of tumor for other images.
 
 ## Privacy
 
