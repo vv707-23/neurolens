@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neurolens · Brain MRI classification (research preview)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-in">
+      <a class="brand" href="/" aria-label="Neurolens home">Neurolens</a>
+      <span class="tag">Research preview &middot; Not a medical device</span>
+    </div>
+  </header>
+
+  <div class="notice" role="note">
+    <div class="wrap notice-in">
+      <p><strong>Not for medical use.</strong> This tool is an educational demonstration of an image-classification
+        model. It has not been clinically validated and must not be used for diagnosis, screening, treatment
+        decisions or any other medical purpose. Consult a qualified clinician or radiologist.</p>
+      <label class="ack"><input type="checkbox" id="ack"> I understand and accept this notice</label>
+    </div>
+  </div>
+
+  <main class="wrap grid">
+    <section class="panel" aria-labelledby="h-study">
+      <header class="panel-head">
+        <span class="idx">01</span><h2 id="h-study">Study image</h2>
+        <button type="button" id="reset" class="link" hidden>New study</button>
+      </header>
+
+      <div id="dropzone" class="drop" role="button" tabindex="0" aria-disabled="true">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="21" height="21" rx="2" stroke="currentColor"/>
+          <path d="M14 19V9m0 0-4 4m4-4 4 4" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="drop-title" id="drop-title">Accept the notice above to enable upload</p>
+        <p class="drop-sub">Drop a brain MRI slice here, or click to browse &middot; JPG, PNG, WebP &middot; up to 10&nbsp;MB</p>
+        <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/bmp" hidden disabled>
+      </div>
+
+      <div id="viewer" hidden>
+        <div class="views">
+          <figure class="view">
+            <figcaption>Original</figcaption>
+            <div class="frame"><img id="img-orig" alt="Uploaded MRI image"></div>
+            <p class="meta" id="meta">&nbsp;</p>
+          </figure>
+          <figure class="view">
+            <figcaption>Grad-CAM overlay</figcaption>
+            <div class="frame">
+              <img id="img-base" alt="" aria-hidden="true">
+              <canvas id="img-heat" class="heat" role="img" aria-label="Grad-CAM heat map overlaid on the MRI image" hidden></canvas>
+              <div class="busy" id="busy"><span class="spin"></span>Analysing</div>
+            </div>
+            <div class="legend">
+              <div class="ramp" id="ramp"></div>
+              <div class="ticks"><span>0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1.0</span></div>
+              <p class="legend-label"><span>Low</span> Relative activation, normalised per image <span>High</span></p>
+            </div>
+          </figure>
+        </div>
+        <div class="controls">
+          <label for="opacity">Overlay opacity</label>
+          <input type="range" id="opacity" min="0" max="100" value="65">
+          <output id="opacity-out">65%</output>
+        </div>
+        <p class="caption">Grad-CAM highlights the regions that most influenced the predicted class. It is not a
+          segmentation and does not localise disease.</p>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel" aria-labelledby="h-pred">
+        <header class="panel-head"><span class="idx">02</span><h2 id="h-pred">Prediction</h2></header>
+        <div id="empty" class="empty">No image analysed yet.</div>
+        <div id="result" hidden aria-live="polite">
+          <div class="headline">
+            <div>
+              <p class="k">Predicted class</p>
+              <p class="cls" id="pred-label">&nbsp;</p>
+            </div>
+            <div class="conf">
+              <p class="k">Confidence</p>
+              <p class="num" id="pred-conf">&nbsp;</p>
+            </div>
+          </div>
+          <p class="desc" id="pred-desc"></p>
+          <p class="lowconf" id="lowconf" hidden>Low confidence: the model is uncertain about this image. It may not
+            be a brain MRI, or may differ from the data the model was trained on.</p>
+          <p class="k section-k">Probability by class</p>
+          <ul class="bars" id="bars"></ul>
+        </div>
+        <p class="error" id="error" role="alert" hidden></p>
+        <p class="scope">Confidence is the model&rsquo;s softmax probability for this image. It is not a measure of
+          clinical certainty and says nothing about how the model performs on other scanners or populations.</p>
+      </section>
+    </aside>
+  </main>
+
+  <section class="wrap specwrap" aria-labelledby="h-spec">
+    <div class="panel">
+      <header class="panel-head"><span class="idx">03</span><h2 id="h-spec">Model specification</h2></header>
+      <div class="specgrid" id="spec"></div>
+    </div>
+  </section>
+
+  <footer class="wrap foot">
+    <p>Neurolens is a research preview. Outputs are probabilistic, may be wrong, and are not a diagnosis.
+      Images are analysed locally in your browser and are never uploaded to a server.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
